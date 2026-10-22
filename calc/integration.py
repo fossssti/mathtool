@@ -1,4 +1,5 @@
 import math 
+from calc import equation
 MAX_STEPS = 100000
 
 def f_ration(x):
@@ -7,9 +8,14 @@ def f_ration(x):
 def f_root(x):
     return math.sqrt(x*x+1)
 
+a = equation.solve(-1, 1, 1)
+def test(x):
+    return -x**2+x+1
+
 Integrals = {
     "ratio": (f_ration, "F(x) = x / (x+1)", 0, 20, True),
     "root": (f_root, "F(x) = sqrt(x^2 + 1)", -5, 5, False ),
+    "test": (test, "F(x) = -x**2+x+1", a[2][0], a[2][1], True)
 }
 
 def integrate(func, a, b, steps):

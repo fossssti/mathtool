@@ -28,4 +28,24 @@ def set_parser():
     parser_integrate.add_argument("--to", dest="end", type=float, required=True, help="Верхний предел")
     parser_integrate.add_argument("--steps", type=int, required=True, help="Число шагов")
 
+    #fill
+    parser_fill = commands.add_parser("fill", help="Сгенерировать массив", allow_abbrev=False)
+    parser_fill.add_argument("-c", "--count", type=int, required=True, help="Количество элементов")
+    parser_fill.add_argument("--min", type=int, default=None, help="Минимальное значение")
+    parser_fill.add_argument("--max", type=int, default=None, help="Максимальное значение")
+    parser_fill.add_argument("--seed", type=int, default=None, help="Начальное значение генератора")
+    parser_fill.add_argument("-o", "--output", help="Файл для результата")
+
+    #sort
+    parser_sort = commands.add_parser("sort", help="Сортировка массива", allow_abbrev=False)    
+    parser_sort.add_argument("-m", "--method", required=True, choices=["bubble", "selection", "insertion", "counting"])
+    parser_sort.add_argument("--order", choices=["asc", "desc"], default="asc")
+    parser_sort.add_argument("-i", "--input", help="Файл с исходным массиовм")
+    parser_sort.add_argument("-o", "--output", help="Файл для результата")
+
+    #search
+    parser_search = commands.add_parser("search", help="Двоичный поиск", allow_abbrev=False)
+    parser_search.add_argument("-v", "--value", type=int, required=True, help="Искомое число")
+    parser_search.add_argument("-i", "--input", help="Файл с массивом по возрастанию")
+        
     return parser

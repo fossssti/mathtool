@@ -5,6 +5,7 @@ from calc.equation import handle_solve
 from calc.stats import handle_stats
 from calc.series import handle_series
 from calc.integration import handle_integrate
+from calc.commands import handle_fill, handle_sort, handle_search
 
 
 def main(argv):
@@ -20,6 +21,9 @@ def main(argv):
         "stats": handle_stats,
         "series": handle_series,
         "integrate": handle_integrate,
+        "fill": handle_fill,
+        "sort": handle_sort,
+        "search": handle_search
     }
     try:
         return handlers[args.command](args)

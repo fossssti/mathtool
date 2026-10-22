@@ -89,7 +89,15 @@ def handle_stats(args):
         with open(args.input, encoding="utf-8") as f:
             tokens = f.read().split()
     else:
-        tokens = sys.stdin.read().split()
+        # tokens = sys.stdin.read().split()
+        h = []
+        while True:
+            g = input().split()
+            if len(g) > 0:
+                h.extend(g)
+            else:
+                break
+        tokens = h
 
     if not tokens:
         raise ValueError("Ошибка: последовательность пуста")
