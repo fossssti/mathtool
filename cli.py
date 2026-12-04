@@ -38,7 +38,7 @@ def set_parser():
 
     #sort
     parser_sort = commands.add_parser("sort", help="Сортировка массива", allow_abbrev=False)    
-    parser_sort.add_argument("-m", "--method", required=True, choices=["bubble", "selection", "insertion", "counting"])
+    parser_sort.add_argument("-m", "--method", required=True, choices=["bubble", "selection", "insertion", "counting","quick", "merge", "heap" ])
     parser_sort.add_argument("--order", choices=["asc", "desc"], default="asc")
     parser_sort.add_argument("-i", "--input", help="Файл с исходным массиовм")
     parser_sort.add_argument("-o", "--output", help="Файл для результата")
