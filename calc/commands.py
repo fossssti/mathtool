@@ -33,8 +33,6 @@ def handle_sort(args):
     if args.output:
         written = arrays.write_array(values, args.output)
         print(f"Записано элементов: {written} в файл {args.output}")
-    else:
-        print(" ".join(str(x) for x in values))
     print("Массив отсортирован")
     return 0
 
@@ -47,5 +45,5 @@ def handle_search(args):
     if index is None:
         print("Значение {args.value} не найдено")
         return 1
-    print("Значение {args.value} имеет элемент с индексом {index + 1}")
+    print(f"Значение {args.value} имеет элемент с индексом {index + 1}")
     return 0
