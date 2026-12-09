@@ -133,3 +133,14 @@
 
 42.  python mathtool.py integrate --func ratio --from 0 --to 20 --steps 100001
     → Ошибка: количество шагов вне диапазона; код 1
+
+--Select & Shuffle--
+
+43. python mathtool.py select -k 4 -i selection.txt --seed 1
+    → Значение порядковой статистики: 35; код 0
+    
+44. python mathtool.py select -k 0 -i selection.txt
+    → Ошибка в stderr; код 1
+    
+45. python mathtool.py shuffle -i selection.txt --seed 1 -o shuffled.txt
+    → Записано элементов: 9 в файл shuffled.txt; Массив перемешан.; код 0

@@ -1,3 +1,5 @@
+from calc import selection  
+from calc import arrays
 import sys
 import time
 
@@ -46,4 +48,22 @@ def handle_search(args):
         print("Значение {args.value} не найдено")
         return 1
     print(f"Значение {args.value} имеет элемент с индексом {index + 1}")
+    return 0
+
+def handle_select(args):
+    values = arrays.read_array(args.input)
+    result = selection.statistic(values, args.rank, args.seed)
+    print(f"Значение порядковой статистики: {result}")
+    return 0
+
+def handle_shuffle(args):
+    values = arrays.read_array(args.input)
+    arrays.shuffle(values, args.seed)
+    
+    if args.output:
+        written = arrays.write_array(values, args.output)
+        print(f"Записано элементов: {written} в файл {args.output}")
+    else:
+        print(" ".join(str(x) for x in values))
+    print("Массив перемешан.")
     return 0

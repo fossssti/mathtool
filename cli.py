@@ -47,5 +47,17 @@ def set_parser():
     parser_search = commands.add_parser("search", help="Двоичный поиск", allow_abbrev=False)
     parser_search.add_argument("-v", "--value", type=int, required=True, help="Искомое число")
     parser_search.add_argument("-i", "--input", help="Файл с массивом по возрастанию")
+
+    #select
+    parser_select = commands.add_parser("select", help="Поиск k-й порядковой статистики", allow_abbrev=False)
+    parser_select.add_argument("-k", "--rank", type=int, required=True, help="Номер статистики (от 1)")
+    parser_select.add_argument("-i", "--input", help="Файл с исходным массивом")
+    parser_select.add_argument("--seed", type=int, default=None, help="Начальное значение генератора")
+
+    #shuffle
+    parser_shuffle = commands.add_parser("shuffle", help="Перемешивание массива", allow_abbrev=False)
+    parser_shuffle.add_argument("-i", "--input", help="Файл с исходным массивом")
+    parser_shuffle.add_argument("--seed", type=int, default=None, help="Начальное значение генератора")
+    parser_shuffle.add_argument("-o", "--output", help="Файл для результата")
         
     return parser
