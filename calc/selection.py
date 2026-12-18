@@ -1,5 +1,6 @@
 import random
 
+
 def partition(array, left, right, rng):
     #q = случайный индекс 
     q = rng.randint(left, right)

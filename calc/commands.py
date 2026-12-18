@@ -51,9 +51,11 @@ def handle_search(args):
     return 0
 
 def handle_select(args):
+    start = time.perf_counter()
     values = arrays.read_array(args.input)
     result = selection.statistic(values, args.rank, args.seed)
-    print(f"Значение порядковой статистики: {result}")
+    elapsed = time.perf_counter() - start
+    print(f"Значение порядковой статистики: {result}", f"Время операции: {elapsed:.6f} c",)
     return 0
 
 def handle_shuffle(args):
